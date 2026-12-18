@@ -4,6 +4,12 @@ All notable changes to the `statusline` plugin.
 Versions follow semver; the authoritative number lives in the `# version:` line
 at the top of `scripts/statusline.sh` and is mirrored in `plugin.json`.
 
+## 1.8.0
+- **Responsive layout.** Segments now flow into as few rows as the terminal
+  width allows (one row on wide terminals) instead of two fixed rows. Width:
+  `STATUSLINE_WIDTH` → `$COLUMNS` → the nearest ancestor process's terminal;
+  unknown width (or `STATUSLINE_WIDTH=0`) keeps the old two-row layout.
+
 ## 1.7.0
 - **Token totals split into four segments.** Line 2 now shows the cumulative
   session usage as `↑ input · 💾 cache write · ↓ output · ⚡ cache read`

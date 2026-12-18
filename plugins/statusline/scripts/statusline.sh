@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# version: 1.7.0
-# Claude Code status line (two rows).
+# version: 1.8.0
+# Claude Code status line (responsive: segments flow into as few rows as the
+# terminal width allows; fixed two rows when the width is unknown).
 # Line 1: v<ver> · <model> · ⚙ <effort> · 5h: <left>% (⏳ <countdown>) · wk: <left>% · 📁 <cwd>
 # Line 2: <N>% ctx · ↑ <in> · 💾 <cache write> · ↓ <out> · ⚡ <cache read> · 👤 <account email>
 # (No $ cost: cost.total_cost_usd is an API-list-price estimate, not the actual
@@ -199,9 +200,76 @@ if tp and os.path.exists(tp):
 if account:
     line2.append(account)
 
-out = " · ".join(parts)
-if line2:
-    out += "\n" + " · ".join(line2)
+# ---- Responsive layout ------------------------------------------------------
+# Pack all segments (line 1 then line 2, same order) greedily into as few rows
+# as the terminal width allows. Width unknown -> the classic fixed 2-row layout.
+# The script gets stdin/stdout as pipes, so the width comes from $COLUMNS or the
+# controlling terminal. STATUSLINE_WIDTH overrides; STATUSLINE_WIDTH=0 = 2 rows.
+def term_width():
+    for k in ("STATUSLINE_WIDTH", "COLUMNS"):
+        try:
+            w = int(os.environ[k])
+        except (KeyError, ValueError):
+            continue
+        if w > 0 or k == "STATUSLINE_WIDTH":
+            return w
+    # Our own /dev/tty is often missing (Claude Code may detach children), so
+    # also walk up the process tree to the first ancestor with a terminal.
+    ttys = ["/dev/tty"]
+    try:
+        import subprocess
+        pid = os.getppid()
+        for _ in range(6):
+            o = subprocess.check_output(["ps", "-o", "ppid=,tty=", "-p", str(pid)]).decode().split()
+            if len(o) < 2:
+                break
+            if o[1] not in ("??", "-", "?"):
+                ttys.append("/dev/" + o[1])
+                break
+            pid = int(o[0])
+    except Exception:
+        pass
+    for t in ttys:
+        try:
+            fd = os.open(t, os.O_RDONLY | os.O_NOCTTY)
+            try:
+                return os.get_terminal_size(fd).columns
+            finally:
+                os.close(fd)
+        except Exception:
+            continue
+    return 0
+
+def cells(s):
+    import unicodedata
+    n = 0
+    for c in s:
+        if unicodedata.combining(c) or c == "\ufe0f":
+            continue
+        n += 2 if unicodedata.east_asian_width(c) in "WF" else 1
+    return n
+
+def pack(segs, width):
+    rows, cur = [], ""
+    for seg in segs:
+        cand = cur + " · " + seg if cur else seg
+        if cur and cells(cand) > width:
+            rows.append(cur)
+            cur = seg
+        else:
+            cur = cand
+    if cur:
+        rows.append(cur)
+    return rows
+
+# Small margin: Claude Code pads the footer and truncates overlong rows.
+width = term_width() - 4
+if sys.version_info[0] >= 3 and width > 20:
+    out = "\n".join(pack(parts + line2, width))
+else:
+    out = " · ".join(parts)
+    if line2:
+        out += "\n" + " · ".join(line2)
 sys.stdout.write(out)
 '
 else

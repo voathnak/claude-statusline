@@ -1,6 +1,6 @@
 # statusline — Claude Code footer
 
-A two-line Claude Code status bar showing the active model, reasoning effort, the
+A responsive Claude Code status bar showing the active model, reasoning effort, the
 active **account email**, your **5-hour** and **weekly** usage-limit remaining
 percentages (with a reset countdown), the working directory, context usage, and
 cumulative session tokens.
@@ -21,6 +21,11 @@ v1.5.0 · Opus 4.8 (1M ctx) · ⚙ medium · 👤 you@example.com · 5h: 92% (�
   deduplicated by `message.id` — the transcript repeats the same usage on every
   content-block line of a reply)
 - Version first (always visible); path last (it varies in length).
+- **Responsive layout (1.8.0):** all segments above flow, in this order, into as
+  few rows as the terminal width allows — one row on a wide terminal, more rows
+  on a narrow one. Width comes from `STATUSLINE_WIDTH`, then `$COLUMNS`, then the
+  terminal of the nearest ancestor process. If no width is found, the fixed
+  two-row layout is used. `STATUSLINE_WIDTH=0` forces the two-row layout.
 
 ## Install
 
