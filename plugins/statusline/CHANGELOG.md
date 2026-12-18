@@ -4,6 +4,10 @@ All notable changes to the `statusline` plugin.
 Versions follow semver; the authoritative number lives in the `# version:` line
 at the top of `scripts/statusline.sh` and is mirrored in `plugin.json`.
 
+## 1.9.0
+- **`📁` path is now the last segment** of the whole footer (after `👤`),
+  in both the responsive and the fixed two-row layout.
+
 ## 1.8.0
 - **Responsive layout.** Segments now flow into as few rows as the terminal
   width allows (one row on wide terminals) instead of two fixed rows. Width:

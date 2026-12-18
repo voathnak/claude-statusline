@@ -10,7 +10,7 @@ see also [claude-context-keeper](../claude-context-keeper), marketplace
 
 | Plugin       | Version | Description                                                                 |
 | :----------- | :------ | :-------------------------------------------------------------------------- |
-| `statusline` | 1.8.0   | Responsive footer (packs segments by terminal width): model, effort, 5h/weekly usage limits, cwd, context, token segments (↑/💾/↓/⚡), account email. Self-deploys on plugin update. |
+| `statusline` | 1.9.0   | Responsive footer (packs segments by terminal width): model, effort, 5h/weekly usage limits, cwd, context, token segments (↑/💾/↓/⚡), account email. Self-deploys on plugin update. |
 
 ## Installation
 

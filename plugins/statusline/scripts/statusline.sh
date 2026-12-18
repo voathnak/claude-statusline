@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# version: 1.8.0
+# version: 1.9.0
 # Claude Code status line (responsive: segments flow into as few rows as the
 # terminal width allows; fixed two rows when the width is unknown).
-# Line 1: v<ver> · <model> · ⚙ <effort> · 5h: <left>% (⏳ <countdown>) · wk: <left>% · 📁 <cwd>
-# Line 2: <N>% ctx · ↑ <in> · 💾 <cache write> · ↓ <out> · ⚡ <cache read> · 👤 <account email>
+# Line 1: v<ver> · <model> · ⚙ <effort> · 5h: <left>% (⏳ <countdown>) · wk: <left>%
+# Line 2: <N>% ctx · ↑ <in> · 💾 <cache write> · ↓ <out> · ⚡ <cache read> · 👤 <account email> · 📁 <cwd>
 # (No $ cost: cost.total_cost_usd is an API-list-price estimate, not the actual
 #  bill on a team/subscription plan, so it is intentionally omitted.)
 # Path goes last because it varies in length and can grow; version goes first so
@@ -108,8 +108,6 @@ sd = rl.get("seven_day") or {}
 if "used_percentage" in sd:
     parts.append("wk: %d%%" % (100 - sd["used_percentage"]))
 
-parts.append("📁 " + path)
-
 # ---- Line 2: cost + context + cumulative session tokens --------------------
 def human(n):
     if n >= 1000000:
@@ -199,6 +197,9 @@ if tp and os.path.exists(tp):
 
 if account:
     line2.append(account)
+
+# Path is always the very last segment: it varies in length and can grow.
+line2.append("📁 " + path)
 
 # ---- Responsive layout ------------------------------------------------------
 # Pack all segments (line 1 then line 2, same order) greedily into as few rows

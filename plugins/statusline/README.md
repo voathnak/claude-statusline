@@ -10,14 +10,15 @@ v1.5.0 · Opus 4.8 (1M ctx) · ⚙ medium · 👤 you@example.com · 5h: 92% (�
 23% ctx · ↑ 156.3k · ↓ 8.7k
 ```
 
-- **Line 1:** version · model · `⚙ effort` · `👤 account` · 5h limit · weekly limit · `📁 cwd`
+- **Line 1:** version · model · `⚙ effort` · 5h limit · weekly limit
 - The `👤 account` segment reads `oauthAccount.emailAddress` from
   `~/.claude.json` (honors `CLAUDE_CONFIG_DIR`) — with a multi-account switcher
   like [cswap](https://github.com/realiti4/claude-swap) it shows which account
   is currently live, next to that account's usage limits. Omitted if the file
   is missing/unreadable; disable with `STATUSLINE_SHOW_ACCOUNT=0`. On macOS a
   cswap switch shows up once Claude Code's ~30s Keychain cache expires.
-- **Line 2:** context % · `↑` input tokens · `↓` output tokens (cumulative,
+- **Line 2:** context % · `↑` input · `💾` cache write · `↓` output · `⚡` cache read ·
+  `👤 account` · `📁 cwd` (the path is always the last segment). Tokens are cumulative,
   deduplicated by `message.id` — the transcript repeats the same usage on every
   content-block line of a reply)
 - Version first (always visible); path last (it varies in length).
