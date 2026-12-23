@@ -1,0 +1,25 @@
+name: mirror-to-gitea
+
+# GitHub is primary; every pushed branch/tag is copied to Gitea.
+# Non-force on purpose: if Gitea diverged, this fails loudly instead of overwriting it.
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: mirror-to-gitea
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Push to Gitea
+        env:
+          GITEA_TOKEN: ${{ secrets.GITEA_TOKEN }}
+        run: |
+          git push "https://vlim:${GITEA_TOKEN}@gitea.limtree.store/vlim/claude-statusline.git" \
+            "${GITHUB_SHA}:${GITHUB_REF}"
