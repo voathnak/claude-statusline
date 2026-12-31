@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# version: 1.9.0
+# version: 1.9.1
 # Claude Code status line (responsive: segments flow into as few rows as the
 # terminal width allows; fixed two rows when the width is unknown).
 # Line 1: v<ver> · <model> · ⚙ <effort> · 5h: <left>% (⏳ <countdown>) · wk: <left>%

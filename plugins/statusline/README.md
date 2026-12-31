@@ -41,7 +41,7 @@ This plugin ships the footer script plus an installer. Because a plugin's bundle
 That runs the bundled `scripts/install.sh`, which:
 
 - copies `scripts/statusline.sh` → `~/.claude/statusline.sh`, and
-- merges `"statusLine": { "type": "command", "command": "~/.claude/statusline.sh",
+- merges `"statusLine": { "type": "command", "command": "bash ~/.claude/statusline.sh",
   "refreshInterval": 5 }` into `~/.claude/settings.json`.
 
 `refreshInterval` re-runs the footer every 5 seconds even while the session is

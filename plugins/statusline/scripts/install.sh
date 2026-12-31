@@ -106,7 +106,7 @@ fi
 PY=$(command -v python3 || command -v python || command -v python2 || true)
 if [ -z "$PY" ]; then
   say 'NOTE: no Python interpreter found. Add this to '"$SETTINGS"' manually:
-  "statusLine": { "type": "command", "command": "~/.claude/statusline.sh", "refreshInterval": 5 }
+  "statusLine": { "type": "command", "command": "bash ~/.claude/statusline.sh", "refreshInterval": 5 }
 Also: without python3, the status line shows only the path (no model/limits).'
 else
   SETTINGS="$SETTINGS" SETTINGS_BAK="$SETTINGS.bak-$TS" SL_QUIET="$QUIET" "$PY" - <<'PYEOF'
@@ -129,7 +129,7 @@ if existed:
         sys.stderr.write(
             "ERROR: %s exists but is not valid JSON (%s).\n"
             "Fix it (or move it aside) and re-run, or add this block manually:\n"
-            '  "statusLine": { "type": "command", "command": "~/.claude/statusline.sh", "refreshInterval": 5 }\n'
+            '  "statusLine": { "type": "command", "command": "bash ~/.claude/statusline.sh", "refreshInterval": 5 }\n'
             % (p, e))
         sys.exit(1)
     if not isinstance(data, dict):
@@ -140,7 +140,7 @@ else:
 # refreshInterval re-runs the script every N seconds even while the session is
 # idle (otherwise renders are event-driven only and the countdown/account
 # segments go stale). Preserve a user-customized value on upgrade.
-desired = {"type": "command", "command": "~/.claude/statusline.sh",
+desired = {"type": "command", "command": "bash ~/.claude/statusline.sh",
            "refreshInterval": 5}
 current = data.get("statusLine")
 if isinstance(current, dict) and isinstance(current.get("refreshInterval"), (int, float)):
